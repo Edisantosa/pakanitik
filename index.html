@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulasi Pakan Itik Petelur - Grower</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #E0F2FE; /* Light Blue Background */
+        }
+        .logo {
+            height: 90px; /* Increased logo size */
+            width: auto;
+        }
+        .print-only-footer {
+            display: none; /* Hidden by default on screen */
+        }
+        @media (max-width: 640px) {
+            .logo {
+                height: 60px; /* Increased logo size for mobile */
+            }
+        }
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-area, #printable-area * {
+                visibility: visible;
+            }
+            #printable-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+             h1.print-title {
+                visibility: visible;
+                display: block !important;
+                text-align: center;
+                font-size: 18pt;
+                margin-bottom: 20px;
+            }
+            .print-only-footer {
+                display: block !important;
+                visibility: visible !important;
+                margin-top: 40px;
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-6">
+        
+        <!-- Header Section -->
+        <header class="flex justify-between items-center pb-4 border-b-2 border-blue-200">
+            <a href="https://imgbb.com/" target="_blank">
+                <img src="https://i.ibb.co/5x1PCq9H/logo-kalsel.png" alt="Logo Kalimantan Selatan" class="logo" onerror="this.onerror=null;this.src='https://placehold.co/100x100/003366/FFFFFF?text=Kalsel';">
+            </a>
+            <h1 class="text-xl sm:text-2xl md:text-3xl font-bold text-center text-blue-800">Formulasi Pakan Itik Petelur<br><span class="text-lg md:text-xl font-medium">Fase Pertumbuhan (Grower)</span></h1>
+            <a href="https://ibb.co/Zp7hxcwX" target="_blank">
+                <img src="https://i.ibb.co/q3VRpm4j/photo-6339339323824000237-x.jpg" alt="Logo Siti Hawa Lari" class="logo" onerror="this.onerror=null;this.src='https://placehold.co/100x100/FFFFFF/000000?text=SHL';">
+            </a>
+        </header>
+
+        <main class="mt-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                
+                <!-- Input Section -->
+                <div id="input-section" class="bg-white p-6 rounded-xl shadow-lg border border-gray-200">
+                    <h2 class="text-xl font-semibold mb-4 text-blue-700">1. Pilih Bahan Pakan yang Tersedia</h2>
+                    <p class="text-sm text-gray-600 mb-4">Pilih bahan pakan yang Anda miliki. Aplikasi akan mencoba membuat formulasi terbaik dari pilihan Anda.</p>
+                    <div id="ingredient-list" class="space-y-3">
+                        <!-- Ingredient checkboxes will be inserted here by JavaScript -->
+                    </div>
+                    <button id="formulate-btn" class="mt-6 w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700 transition-colors duration-300 shadow-md">
+                        Buat Formulasi Pakan
+                    </button>
+                </div>
+
+                <!-- Output Section -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200">
+                    <div id="printable-area">
+                        <h1 class="print-title hidden">Hasil Formulasi Pakan Itik Grower</h1>
+                        <h2 class="text-xl font-semibold mb-4 text-blue-700">2. Hasil Formulasi Pakan</h2>
+                        <div id="output-container">
+                            <div class="text-center text-gray-500 py-8">
+                                <p>Hasil formulasi akan ditampilkan di sini setelah Anda memilih bahan dan menekan tombol "Buat Formulasi Pakan".</p>
+                            </div>
+                        </div>
+                        <!-- Footer specifically for printing -->
+                        <footer class="print-only-footer text-center">
+                            <p class="text-sm text-gray-800">Disusun oleh: drh. Edi Santosa</p>
+                        </footer>
+                    </div>
+                     <button id="print-btn" class="hidden mt-6 w-full bg-gray-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-gray-700 transition-colors duration-300 shadow-md">
+                        Cetak Hasil
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer Section for Screen View -->
+        <footer class="text-center mt-8">
+            <p class="text-xs text-gray-600">Penyusun: drh. Edi Santosa</p>
+        </footer>
+    </div>
+
+    <script>
+        // --- DATA BAHAN PAKAN LOKAL ---
+        const ingredientsData = {
+            // Sumber Energi Utama
+            'Dedak Padi':       { pk: 11, energi: 2800, sk: 12, lk: 7, ca: 0.07, p: 0.22, type: 'energi' },
+            'Jagung Giling':    { pk: 9,  energi: 3350, sk: 2.5, lk: 4.5, ca: 0.09, p: 0.38, type: 'energi' },
+            'Rumbia':           { pk: 2,  energi: 2300, sk: 13, lk: 0.5, ca: 0.05, p: 0.10, type: 'energi' },
+            'Ubi Jalar':        { pk: 1.5,energi: 3100, sk: 3, lk: 0.5, ca: 0.05, p: 0.05, type: 'energi' },
+            'Ketela Pohon':     { pk: 1.2,energi: 3200, sk: 4, lk: 0.4, ca: 0.04, p: 0.05, type: 'energi' },
+            'Lumpur Sawit':     { pk: 11, energi: 2700, sk: 20, lk: 18, ca: 0.4, p: 0.2, type: 'energi' },
+            
+            // Sumber Protein Utama
+            'Ikan Rucah (Tepung)': { pk: 52, energi: 2900, sk: 3, lk: 8, ca: 5.0, p: 2.5, type: 'protein' },
+            'Keong Mas (Tepung)': { pk: 50, energi: 2900, sk: 4, lk: 2, ca: 15.0, p: 0.80, type: 'protein' },
+            'Maggot BSF (Kering)':{ pk: 42, energi: 4600, sk: 10, lk: 32, ca: 2.5, p: 0.70, type: 'protein' },
+            'Limbah Udang':     { pk: 38, energi: 2000, sk: 13, lk: 10, ca: 18.0, p: 1.50, type: 'protein' },
+            
+            // Sumber Protein Nabati / Suplemen
+            'Ampas Tahu':       { pk: 21, energi: 2600, sk: 17, lk: 4, ca: 0.3, p: 0.2, type: 'suplemen' },
+            'Bungkil Inti Sawit':{ pk: 16, energi: 2000, sk: 18, lk: 9, ca: 0.2, p: 0.5, type: 'suplemen' },
+            'Azolla (Kering)':    { pk: 25, energi: 2100, sk: 13, lk: 3.5, ca: 1.0, p: 1.0, type: 'suplemen' },
+            'Lemna (Kering)':     { pk: 30, energi: 2300, sk: 8, lk: 3, ca: 1.2, p: 0.9, type: 'suplemen' },
+            'Kangkung Air':     { pk: 2.5,energi: 1500, sk: 18, lk: 0.4, ca: 0.1, p: 0.08, type: 'suplemen' },
+            'Eceng Gondok':     { pk: 1.8,energi: 1400, sk: 25, lk: 0.3, ca: 0.1, p: 0.06, type: 'suplemen' },
+
+            // Bahan Jamu / Herbal
+            'Jahe':             { pk: 0, energi: 0, sk: 0, lk: 0, ca: 0, p: 0, type: 'herbal' },
+            'Kunyit':           { pk: 0, energi: 0, sk: 0, lk: 0, ca: 0, p: 0, type: 'herbal' },
+            'Temulawak':        { pk: 0, energi: 0, sk: 0, lk: 0, ca: 0, p: 0, type: 'herbal' }
+        };
+
+        const targetNutrition = { pk: 15.0, energi: 2700, lk: 7.0, sk: 8.0, ca: 0.6, p: 0.4, tdn: 75.0 };
+
+        const ingredientListContainer = document.getElementById('ingredient-list');
+        const formulateBtn = document.getElementById('formulate-btn');
+        const outputContainer = document.getElementById('output-container');
+        const printBtn = document.getElementById('print-btn');
+
+        function renderIngredients() {
+            let html = '';
+            const types = {
+                'energi': 'Sumber Energi',
+                'protein': 'Sumber Protein',
+                'suplemen': 'Suplemen/Tambahan',
+                'herbal': 'Bahan Jamu/Herbal'
+            };
+
+            for (const type in types) {
+                html += `<h3 class="font-semibold text-gray-700 ${type !== 'energi' ? 'mt-4' : ''}">${types[type]}:</h3>`;
+                Object.keys(ingredientsData).filter(key => ingredientsData[key].type === type).forEach(key => {
+                    html += createCheckbox(key);
+                });
+            }
+            ingredientListContainer.innerHTML = html;
+        }
+
+        function createCheckbox(key) {
+            return `
+                <label for="${key}" class="flex items-center p-3 bg-gray-50 rounded-lg border border-gray-200 hover:bg-blue-50 cursor-pointer">
+                    <input type="checkbox" id="${key}" name="ingredient" value="${key}" class="h-5 w-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                    <span class="ml-3 text-gray-800">${key}</span>
+                </label>
+            `;
+        }
+
+        formulateBtn.addEventListener('click', () => {
+            const selectedIngredients = Array.from(document.querySelectorAll('input[name="ingredient"]:checked')).map(cb => cb.value);
+            const coreIngredients = selectedIngredients.filter(ing => ingredientsData[ing].type !== 'herbal');
+            const herbalIngredients = selectedIngredients.filter(ing => ingredientsData[ing].type === 'herbal');
+            
+            outputContainer.innerHTML = `<div class="text-center py-8"><p class="animate-pulse">Menghitung formulasi terbaik...</p></div>`;
+            printBtn.classList.add('hidden');
+
+            if (coreIngredients.length < 1) {
+                outputContainer.innerHTML = `
+                    <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded-lg" role="alert">
+                        <p class="font-bold">Peringatan</p>
+                        <p>Mohon pilih minimal satu bahan pakan (selain bahan jamu) untuk membuat formulasi.</p>
+                    </div>`;
+                return;
+            }
+            
+            setTimeout(() => {
+                const formulation = calculateFormulation(coreIngredients);
+                renderOutput(formulation, coreIngredients, herbalIngredients);
+                printBtn.classList.remove('hidden');
+            }, 1000);
+        });
+
+        function calculateFormulation(selected) {
+            let bestMix = {};
+            let bestScore = Infinity;
+
+            for (let i = 0; i < 5000; i++) {
+                let currentMix = {};
+                let totalPercentage = 0;
+                selected.forEach(ing => {
+                    currentMix[ing] = Math.random();
+                    totalPercentage += currentMix[ing];
+                });
+                Object.keys(currentMix).forEach(ing => {
+                    currentMix[ing] = (currentMix[ing] / totalPercentage) * 100;
+                });
+
+                const nutrition = calculateNutrition(currentMix);
+                const score = Math.abs(nutrition.pk - targetNutrition.pk) * 5 + Math.abs(nutrition.energi - targetNutrition.energi) / 100;
+
+                if (score < bestScore) {
+                    bestScore = score;
+                    bestMix = currentMix;
+                }
+            }
+            
+            const finalNutrition = calculateNutrition(bestMix);
+            return { mix: bestMix, nutrition: finalNutrition };
+        }
+
+        function calculateNutrition(mix) {
+            let total = { pk: 0, energi: 0, sk: 0, lk: 0, ca: 0, p: 0, tdn: 0 };
+            Object.keys(mix).forEach(ing => {
+                const percentage = mix[ing] / 100;
+                const data = ingredientsData[ing];
+                total.pk += data.pk * percentage;
+                total.energi += data.energi * percentage;
+                total.sk += data.sk * percentage;
+                total.lk += data.lk * percentage;
+                total.ca += data.ca * percentage;
+                total.p += data.p * percentage;
+            });
+            // Estimate TDN from ME. 1 kg TDN is approx. 3600 kcal ME for poultry.
+            // So, TDN % = (ME kcal/kg) / 36
+            total.tdn = total.energi / 36;
+            return total;
+        }
+
+        function renderOutput(formulation, coreIngredients, herbalIngredients) {
+            const { mix, nutrition } = formulation;
+            let finalHtml = '';
+
+            const hasProteinSource = coreIngredients.some(ing => ingredientsData[ing].type === 'protein');
+            if (!hasProteinSource) {
+                finalHtml += `
+                    <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 rounded-lg mb-4" role="alert">
+                        <p class="font-bold">Saran Perbaikan</p>
+                        <p>Formulasi ini tidak mengandung sumber protein utama. Hasilnya mungkin tidak optimal untuk pertumbuhan. Disarankan menambahkan bahan seperti Ikan Rucah, Keong Mas, atau Maggot.</p>
+                    </div>
+                `;
+            }
+
+            let formulationTable = `
+                <div class="mb-6">
+                    <h3 class="font-semibold text-lg mb-2">Komposisi Ransum (per 100 kg)</h3>
+                    <table class="w-full text-sm text-left text-gray-500">
+                        <thead class="text-xs text-gray-700 uppercase bg-gray-100 rounded-t-lg">
+                            <tr><th scope="col" class="px-4 py-3">Bahan Pakan</th><th scope="col" class="px-4 py-3 text-right">Jumlah (kg)</th></tr>
+                        </thead>
+                        <tbody>`;
+            Object.keys(mix).sort((a,b) => mix[b] - mix[a]).forEach(ing => {
+                formulationTable += `<tr class="bg-white border-b"><th scope="row" class="px-4 py-3 font-medium text-gray-900">${ing}</th><td class="px-4 py-3 text-right">${mix[ing].toFixed(2)}</td></tr>`;
+            });
+            formulationTable += `</tbody></table></div>`;
+
+            let nutritionTable = `
+                <div>
+                    <h3 class="font-semibold text-lg mb-2">Analisis Nutrisi Hasil Formulasi</h3>
+                    <table class="w-full text-sm text-left text-gray-500">
+                        <thead class="text-xs text-gray-700 uppercase bg-gray-100">
+                            <tr><th scope="col" class="px-4 py-3">Nutrien</th><th scope="col" class="px-4 py-3 text-right">Hasil</th><th scope="col" class="px-4 py-3 text-right">Standar</th><th scope="col" class="px-4 py-3 text-center">Status</th></tr>
+                        </thead>
+                        <tbody>`;
+            const nutrientsToDisplay = [
+                { key: 'pk', name: 'Protein Kasar (%)', target: targetNutrition.pk, unit: '' },
+                { key: 'energi', name: 'Energi Metabolis (kkal/kg)', target: targetNutrition.energi, unit: '' },
+                { key: 'tdn', name: 'Estimasi TDN (%)*', target: targetNutrition.tdn, unit: '' },
+                { key: 'lk', name: 'Lemak Kasar (%)', target: targetNutrition.lk, unit: 'Maks. ' },
+                { key: 'sk', name: 'Serat Kasar (%)', target: targetNutrition.sk, unit: 'Maks. ' },
+                { key: 'ca', name: 'Kalsium (%)', target: targetNutrition.ca, unit: '' },
+                { key: 'p', name: 'Fosfor Tersedia (%)', target: targetNutrition.p, unit: '' },
+            ];
+            nutrientsToDisplay.forEach(n => {
+                const value = nutrition[n.key];
+                const target = n.target;
+                let status, statusClass;
+                if (n.unit.includes('Maks.')) {
+                    status = value <= target ? '✅ Tercapai' : '❌ Berlebih';
+                    statusClass = value <= target ? 'text-green-600' : 'text-red-600';
+                } else {
+                    status = value >= target ? '✅ Tercapai' : '⚠️ Kurang';
+                    statusClass = value >= target ? 'text-green-600' : 'text-orange-500';
+                }
+                nutritionTable += `<tr class="bg-white border-b"><th scope="row" class="px-4 py-3 font-medium text-gray-900">${n.name}</th><td class="px-4 py-3 text-right font-semibold">${value.toFixed(2)}</td><td class="px-4 py-3 text-right">${n.unit}${target.toFixed(2)}</td><td class="px-4 py-3 text-center font-bold ${statusClass}">${status}</td></tr>`;
+            });
+            nutritionTable += `</tbody></table>
+            <p class="text-xs text-gray-500 mt-2">*Status dibandingkan standar minimal/maksimal. **TDN (Total Digestible Nutrients) adalah estimasi berdasarkan Energi Metabolis (ME).</p>
+            </div>`;
+            
+            let suggestion = `
+                <div class="mt-6 space-y-4">
+                    <div class="bg-blue-50 border border-blue-200 p-4 rounded-lg">
+                        <h4 class="font-bold text-blue-800">Saran Wajib: Penambahan Premix</h4>
+                        <p class="text-sm text-blue-700">Untuk melengkapi kebutuhan nutrisi mikro, sangat disarankan untuk menambahkan **Mineral** atau **Premix** (Vitamin & Mineral) ke dalam campuran pakan ini sesuai dosis anjuran pada kemasan produk.</p>
+                    </div>
+            `;
+
+            if (herbalIngredients.length > 0) {
+                suggestion += `
+                    <div class="bg-green-50 border border-green-200 p-4 rounded-lg">
+                        <h4 class="font-bold text-green-800">Saran Penggunaan Bahan Jamu/Herbal</h4>
+                        <p class="text-sm text-green-700">Anda memilih: <strong>${herbalIngredients.join(', ')}</strong>. Bahan-bahan ini bermanfaat untuk meningkatkan nafsu makan dan menjaga daya tahan tubuh.</p>
+                        <p class="text-sm text-green-700 mt-2"><strong>Cara Penggunaan:</strong> Tambahkan sekitar <strong>0.5% hingga 1%</strong> dari total pakan. Contoh: untuk setiap 10 kg pakan, tambahkan 50-100 gram total campuran herbal ini. Anda bisa mengurangi bahan sumber energi seperti Dedak atau Rumbia dalam jumlah yang sama.</p>
+                    </div>
+                `;
+            }
+            suggestion += `</div>`;
+
+            outputContainer.innerHTML = finalHtml + formulationTable + nutritionTable + suggestion;
+        }
+
+        printBtn.addEventListener('click', () => { window.print(); });
+        renderIngredients();
+    </script>
+
+</body>
+</html>
